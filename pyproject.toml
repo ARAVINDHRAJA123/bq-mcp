@@ -1,0 +1,16 @@
+[project]
+name = "bq-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for BigQuery — schema browsing, dry-run cost estimates, dataset/table listing, with a configurable cost guardrail."
+requires-python = ">=3.10"
+dependencies = ["google-cloud-bigquery>=3.0", "mcp>=1.0"]
+
+[project.scripts]
+bq-mcp = "bq_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bq_mcp"]
