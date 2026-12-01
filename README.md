@@ -65,3 +65,29 @@ Add to your MCP client config (e.g. `claude_desktop_config.json` or Claude Code'
 Built by [Aravindhraja R](https://github.com/ARAVINDHRAJA123) · part of a small
 BigQuery/AI toolset alongside [QueryDoctor](https://querydoctor-616665622891.asia-south1.run.app)
 and [BigQuery Cost Sentinel](https://github.com/ARAVINDHRAJA123/bq-cost-sentinel).
+---
+
+## Multi-IDE MCP Setup (`AGENTS.md`, `SKILL.md` & Read-Only Annotations)
+
+Every tool is annotated with MCP `ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)` so MCP clients recognize them as safe read-only operations.
+
+- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/bq-mcp/SKILL.md` (`agentskills.io`-compliant).
+- **VS Code Copilot (`.vscode/mcp.json`), Claude Code (`.mcp.json`), or Cursor (`.cursor/mcp.json`):**
+  ```json
+  {
+    "mcpServers": {
+      "bq-mcp": {
+        "command": "bq-mcp",
+        "env": {
+          "GCP_PROJECT": "your-project",
+          "BQ_LOCATION": "US",
+          "BQ_MCP_MAX_COST_USD": "5.0"
+        }
+      }
+    }
+  }
+  ```
+
+## License
+
+[MIT](LICENSE)
