@@ -5,12 +5,16 @@ Exposes four read-only tools to any MCP client (VS Code Copilot, Claude Code,
 Claude Desktop, Cursor, Codex):
   dry_run, get_table_metadata, list_tables, list_datasets
 
+Compatible with both MCP Python SDK v2.x (`MCPServer`) and v1.x (`FastMCP`).
 Nothing here can write to BigQuery — dry_run() never executes, and every
 other tool only calls catalog/metadata APIs.
 """
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as _MCPServer
+except ImportError:  # pragma: no cover - MCP SDK 1.x fallback
+    from mcp.server.fastmcp import FastMCP as _MCPServer
 
 try:
     from mcp.types import ToolAnnotations
@@ -26,7 +30,7 @@ except ImportError:  # pragma: no cover - fallback for older mcp versions
 
 from . import tools
 
-mcp = FastMCP("bq-mcp")
+mcp = _MCPServer("bq-mcp")
 
 _TOOL_KWARGS = {"annotations": READ_ONLY_ANNOTATIONS} if READ_ONLY_ANNOTATIONS is not None else {}
 

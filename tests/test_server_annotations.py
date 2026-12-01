@@ -1,14 +1,16 @@
-"""Tests for bq-mcp FastMCP server tool registration and safety annotations."""
+"""Tests for bq-mcp MCP server tool registration and safety annotations."""
 
 from __future__ import annotations
 
 import asyncio
+import inspect
 
 from bq_mcp import server
 
 
 def test_mcp_server_exposes_four_read_only_annotated_tools() -> None:
-    tools = asyncio.run(server.mcp.list_tools())
+    res = server.mcp.list_tools()
+    tools = asyncio.run(res) if inspect.isawaitable(res) else res
     by_name = {t.name: t for t in tools}
     expected = {"dry_run", "get_table_metadata", "list_tables", "list_datasets"}
     assert set(by_name.keys()) == expected
