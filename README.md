@@ -63,5 +63,5 @@ Add to your MCP client config (e.g. `claude_desktop_config.json` or Claude Code'
 ---
 
 Built by [Aravindhraja R](https://github.com/ARAVINDHRAJA123) · part of a small
-BigQuery/AI toolset alongside [QueryDoctor](https://github.com/ARAVINDHRAJA123/querydoctor)
+BigQuery/AI toolset alongside [QueryDoctor](https://querydoctor-616665622891.asia-south1.run.app)
 and [BigQuery Cost Sentinel](https://github.com/ARAVINDHRAJA123/bq-cost-sentinel).
