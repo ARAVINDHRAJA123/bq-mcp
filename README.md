@@ -71,7 +71,7 @@ and [BigQuery Cost Sentinel](https://github.com/ARAVINDHRAJA123/bq-cost-sentinel
 
 Every tool is annotated with MCP `ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)` so MCP clients recognize them as safe read-only operations.
 
-- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/bq-mcp/SKILL.md` (`agentskills.io`-compliant).
+- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/bq-mcp/SKILL.md` (`agentskills.io`-compliant; mirrored to `.claude/skills/` and `.agents/skills/` for Claude Code and Codex).
 - **VS Code Copilot (`.vscode/mcp.json`), Claude Code (`.mcp.json`), or Cursor (`.cursor/mcp.json`):**
   ```json
   {

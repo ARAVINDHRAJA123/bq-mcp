@@ -9,7 +9,7 @@ Read-only FastMCP server for BigQuery (`dry_run`, `get_table_metadata`, `list_ta
 
 ## Entry Points
 - **MCP Server:** `bq-mcp` (or `python -m bq_mcp.server`).
-- **Skill Playbook:** `.github/skills/bq-mcp/SKILL.md`.
+- **Skill Playbook:** `.github/skills/bq-mcp/SKILL.md`, mirrored to `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Keep the three copies identical.
 
 ## Verification
 ```bash
